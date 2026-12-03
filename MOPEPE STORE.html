@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOPEPE STORE – Les meilleurs gadgets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101111;--blue:#225ac9de;--orange:#e47017ce;--bg:#545e68;--card:#fff;--text:#1a2338;--muted:#5f6b84;--line:#dde3ef;--green:#1fa855;--wm:rgba(10,42,94,.06);--font:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2e2d2d;--card:#16213a;--text:#e8edf8;--muted:#a3b0cf;--line:#2a3a5f;--wm:rgba(255,255,255,.06)}}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.55;padding-top:env(safe-area-inset-top,0)}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h1,h2,h3{line-height:1.15}
+.wm{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;transform:rotate(-20deg) scale(1.4)}
+.wm span{font-family:"Algerian","Cinzel Decorative","Copperplate",serif;font-weight:700;font-size:clamp(2.2rem,7vw,5rem);color:var(--wm);white-space:nowrap;text-align:center;letter-spacing:.08em}
+.topbar,header,main,footer{position:relative;z-index:1}
+.topbar{background:var(--navy);color:#f7f8fc;font-size:.85rem;display:flex;justify-content:space-between;gap:12px;padding:8px max(16px,calc((100% - 1200px)/2))}
+.topbar a{color:#fff;font-weight:700}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hm{max-width:1200px;margin:0 auto;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px}
+.logo{font-weight:800;font-size:1.5rem;color:var(--navy)}.logo span{color:var(--orange)}
+@media(prefers-color-scheme:dark){.logo{color:#fff}}
+.search{display:flex;border:2px solid var(--blue);border-radius:10px;overflow:hidden;background:var(--card)}
+.search select{border:none;background:var(--bg);color:var(--text);padding:0 12px;font:inherit;font-size:.9rem;border-right:1px solid var(--line);max-width:190px}
+.search input{flex:1;min-width:0;border:none;background:var(--card);color:var(--text);padding:12px 14px;font:inherit;outline:none}
+.search button{border:none;background:var(--blue);color:#fff;font:inherit;font-weight:700;padding:0 24px;cursor:pointer}
+.cta{background:var(--orange);color:#fff;font-weight:700;padding:12px 22px;border-radius:10px}
+.catbar{background:var(--navy);display:flex;gap:4px;overflow-x:auto;padding:0 max(16px,calc((100% - 1200px)/2))}
+.catbar button{background:none;border:none;color:#d4d9e2;font:inherit;font-weight:700;padding:13px 20px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.catbar button.active{color:#fff;border-bottom-color:var(--orange)}
+.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:60px 16px}
+.hi{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.pill{display:inline-block;background:rgba(255,255,255,.14);font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);font-weight:800;margin-bottom:16px;max-width:16ch}
+.hero p.t{max-width:46ch;color:#d6e2fb;margin-bottom:26px}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;padding:14px 28px;border-radius:10px}
+.trust{list-style:none;display:grid;gap:12px}
+.trust li{background:var(--card);color:var(--text);border-radius:12px;padding:16px 20px;border-left:5px solid var(--orange)}
+.trust strong{display:block}.trust span{color:var(--muted);font-size:.92rem}
+.stock{max-width:1200px;margin:0 auto;padding:44px 16px 24px;scroll-margin-top:110px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sh h2{font-size:1.7rem}.sh p{color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--blue)}
+.thumb{position:relative;display:grid;place-items:center;height:170px;background:#e3edff;font-size:3.6rem;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:6px}
+.b-sold{background:#c6cad3}
+.card.sold .thumb{filter:grayscale(1);opacity:.7}
+.card h3{font-size:1.1rem;padding:14px 16px 0}.card p{color:var(--muted);font-size:.9rem;padding:4px 16px 0;flex:1}
+.price{color:var(--orange);font-size:1.05rem;padding:10px 16px 0}
+.card>button{margin:12px 16px 0;background:var(--blue);color:#fff;border:none;font:inherit;font-weight:700;padding:11px;border-radius:8px;cursor:pointer}
+.card>button:disabled{background:#abb0bd;cursor:not-allowed}
+.card::after{content:"";display:block;height:16px}
+.adm{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+.adm button{flex:1;font:inherit;font-size:.8rem;font-weight:700;padding:7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.panel{background:var(--card);border:2px dashed var(--orange);border-radius:14px;padding:20px;margin-bottom:26px}
+.panel h3{margin-bottom:4px}.panel .sub{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+input,select,textarea{font:inherit;font-weight:500;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.go,.ghost{font:inherit;font-weight:700;padding:12px 22px;border-radius:10px;border:none;cursor:pointer}
+.go{background:var(--orange);color:#fff}.ghost{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.steps{max-width:1200px;margin:0 auto;padding:36px 16px 56px}.steps h2{font-size:1.7rem;margin-bottom:20px}
+.steps ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;background:var(--orange);color:#fff;font-weight:800;border-radius:50%;margin-bottom:12px}
+.steps strong{display:block}.steps span{color:var(--muted)}
+.contact{background:var(--navy);color:#fff;text-align:center;padding:64px 16px;scroll-margin-top:110px}
+.contact h2{font-size:2rem;margin-bottom:8px}.contact p{color:#cfdcf5;margin-bottom:24px}
+.wa{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:15px 28px;border-radius:10px}
+footer{background:#07204a;color:#aebde0;padding:28px 16px calc(18px + env(safe-area-inset-bottom,0));text-align:center;font-size:.9rem}
+footer .logo{color:#fff;display:block;margin-bottom:6px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(7,20,50,.6);display:grid;place-items:center;padding:16px;overflow:auto}
+.dlg{background:var(--card);border-radius:16px;padding:24px;width:min(440px,100%);display:grid;gap:12px}
+.dlg .sub{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;z-index:60;font-weight:700}
+@media(max-width:860px){.hm{grid-template-columns:1fr auto;gap:12px}.search{grid-column:1/-1;order:3}.search select{display:none}.hi{grid-template-columns:1fr}.hero{padding:40px 16px}}
+@media(max-width:520px){.topbar p{display:none}.topbar{justify-content:center}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.thumb{height:120px;font-size:2.6rem}.card h3,.card p,.price{padding-left:12px;padding-right:12px}.card>button{margin:10px 12px 0}.adm{padding:10px 12px 0}}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"><span>MOPEPE STORE</span><span>MOPEPE STORE</span><span>MOPEPE STORE</span><span>MOPEPE STORE</span><span>MOPEPE STORE</span><span>MOPEPE STORE</span></div>
+
+<div class="topbar"><p>Téléphones, accessoires et mode à petit prix</p><a href="https://wa.me/243995713208" target="_blank" rel="noopener">WhatsApp : +243 995 713 208</a></div>
+
+<header>
+<div class="hm">
+<a class="logo" href="#accueil">MOPEPE <span>STORE</span></a>
+<form class="search" id="sf" role="search">
+<select id="cs" aria-label="Catégorie"><option value="tout">Toutes les catégories</option><option value="telephones">Téléphones</option><option value="accessoires">Accessoires</option><option value="chaussures">Chaussures</option><option value="vetements">Vêtements</option></select>
+<input id="q" type="search" placeholder="Rechercher : iPhone, chargeur, radio…" aria-label="Rechercher">
+<button type="submit">Rechercher</button>
+</form>
+<a class="cta" href="#contact">Nous contacter</a>
+</div>
+<nav class="catbar" id="cb" aria-label="Catégories">
+<button data-c="tout" class="active">Tout</button><button data-c="telephones">Téléphones</button><button data-c="accessoires">Accessoires</button><button data-c="chaussures">Chaussures</button><button data-c="vetements">Vêtements</button>
+</nav>
+</header>
+
+<main>
+<section id="accueil" class="hero"><div class="hi">
+<div><p class="pill">Qualité, garantie et prix abordables</p><h1>Votre technologie au meilleur prix</h1><p class="t">Téléphones d’occasion vérifiés, accessoires, radios, chaussures et vêtements tendance.</p><a href="#produits" class="btn">Voir nos produits</a></div>
+<ul class="trust"><li><strong>Qualité vérifiée</strong><span>Téléphones testés avant la vente</span></li><li><strong>Prix abordables</strong><span>Des tarifs compétitifs sur tout le stock</span></li><li><strong>Commande simple</strong><span>Un clic, puis on confirme sur WhatsApp</span></li></ul>
+</div></section>
+
+<section id="produits" class="stock">
+<div id="admin"></div>
+<div class="sh"><h2>Nos produits</h2><p id="count"></p></div>
+<div class="grid" id="grid"></div>
+<p id="empty" class="empty" hidden>Aucun produit trouvé. Essayez un autre mot, ou écrivez-nous sur WhatsApp.</p>
+</section>
+
+<section class="steps"><h2>Comment commander</h2><ol>
+<li><strong>Choisissez</strong><span>Trouvez votre produit dans la liste.</span></li>
+<li><strong>Cliquez sur Commander</strong><span>Remplissez votre nom et votre numéro, puis envoyez.</span></li>
+<li><strong>Confirmez avec nous</strong><span>Nous vous répondons sur WhatsApp avec le prix et les détails.</span></li></ol></section>
+
+<section id="contact" class="contact"><h2>Besoin d’information ?</h2><p>Contactez-nous directement sur WhatsApp.</p><a class="wa" href="https://wa.me/243995713208" target="_blank" rel="noopener">Écrire sur WhatsApp : +243 995 713 208</a></section>
+</main>
+
+<footer><span class="logo">MOPEPE <span style="color:#9c5623">STORE</span></span>© 2026 MOPEPE STORE – Tous droits réservés</footer>
+<div id="modal"></div><div id="toast"></div>
+
+<script type="application/json" id="data" data-own>{"products":[
+{"id":"p1","name":"iPhone","cat":"telephones","desc":"Différents modèles disponibles","price":"","icon":"📱","img":"","sold":false},
+{"id":"p2","name":"Samsung","cat":"telephones","desc":"Bon état avec batterie performante","price":"","icon":"📱","img":"","sold":false},
+{"id":"p3","name":"Tecno / Infinix","cat":"telephones","desc":"Modèles récents à petit prix","price":"","icon":"📱","img":"","sold":false},
+{"id":"p4","name":"Batteries","cat":"accessoires","desc":"Puissantes et compatibles avec plusieurs modèles","price":"","icon":"🔋","img":"","sold":false},
+{"id":"p5","name":"Écouteurs","cat":"accessoires","desc":"Filaires, Bluetooth et casques","price":"","icon":"🎧","img":"","sold":false},
+{"id":"p6","name":"Chargeurs","cat":"accessoires","desc":"Chargeurs rapides et câbles durables : type C, iPhone et Android","price":"","icon":"🔌","img":"","sold":false},
+{"id":"p7","name":"Radios","cat":"accessoires","desc":"Radios puissantes avec Bluetooth et USB","price":"","icon":"📻","img":"","sold":false},
+{"id":"p8","name":"Écrans","cat":"accessoires","desc":"Écrans tactiles pour chaque modèle d’iPhone, et protections adaptées","price":"","icon":"🖥️","img":"","sold":false},
+{"id":"p9","name":"Chaussures","cat":"chaussures","desc":"Sport, élégant et tendance","price":"","icon":"👟","img":"","sold":false},
+{"id":"p10","name":"Vêtements","cat":"vetements","desc":"Chemises, pantalons, training et polo","price":"","icon":"👕","img":"","sold":false}]}</script>
+<script data-own>
+(function(){
+var NUM="243995713208",$=function(i){return document.getElementById(i)};
+var data=JSON.parse($("data").textContent),P=data.products,cat="tout",editId=null,admin=false,assets=null,art=null,busy=false;
+var CATS={telephones:"Téléphones",accessoires:"Accessoires",chaussures:"Chaussures",vetements:"Vêtements"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){return typeof u==="string"&&(u.indexOf("/_blob/")===0||u.indexOf("https://")===0)?u:""}
+function toast(m){var t=$("toast");t.className="toast";t.textContent=m;clearTimeout(toast.h);toast.h=setTimeout(function(){t.className="";t.textContent=""},3500)}
+
+function card(p){
+ var img=safeUrl(p.img),th=img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(p.icon||"🛍️");
+ var ad=admin?'<div class="adm"><button data-a="edit" data-id="'+p.id+'">Modifier</button><button data-a="sold" data-id="'+p.id+'">'+(p.sold?"Remettre en vente":"Marquer vendu")+'</button><button data-a="del" data-id="'+p.id+'">Supprimer</button></div>':"";
+ return '<article class="card'+(p.sold?" sold":"")+'"><div class="thumb">'+th+'<span class="badge'+(p.sold?" b-sold":"")+'">'+(p.sold?"Vendu":"Disponible")+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><strong class="price">'+esc(p.price||"Prix sur demande")+'</strong>'+(p.sold?'<button disabled>Vendu</button>':'<button data-a="order" data-id="'+p.id+'">Commander</button>')+ad+'</article>';
+}
+function render(){
+ var w=$("q").value.trim().toLowerCase(),L=P.filter(function(p){return(cat==="tout"||p.cat===cat)&&(!w||(p.name+" "+p.desc).toLowerCase().indexOf(w)>-1)});
+ $("grid").innerHTML=L.map(card).join("");
+ $("count").textContent=L.length+(L.length>1?" produits":" produit");
+ $("empty").hidden=L.length>0;$("cs").value=cat;
+ Array.prototype.forEach.call($("cb").children,function(b){b.classList.toggle("active",b.dataset.c===cat)});
+}
+function setCat(c){cat=c;render()}
+$("cb").addEventListener("click",function(e){if(e.target.dataset.c)setCat(e.target.dataset.c)});
+$("cs").addEventListener("change",function(){setCat(this.value)});
+$("q").addEventListener("input",render);
+$("sf").addEventListener("submit",function(e){e.preventDefault();render();$("produits").scrollIntoView({behavior:"smooth"})});
+
+/* Commande */
+function openOrder(p){
+ $("modal").innerHTML='<div class="ov"><form class="dlg" id="of"><h3>Nouvelle commande</h3><p class="sub">'+esc(p.name)+' · '+esc(p.price||"Prix sur demande")+'</p><label>Votre nom<input name="n" required autocomplete="name"></label><label>Votre numéro WhatsApp<input name="t" type="tel" required autocomplete="tel"></label><label>Quantité<input name="q" type="number" min="1" value="1" required></label><label>Message (facultatif)<textarea name="m" rows="2"></textarea></label><div class="row"><button type="button" class="ghost" id="oc">Annuler</button><button class="go">Envoyer la commande</button></div></form></div>';
+ $("oc").onclick=closeModal;
+ $("of").onsubmit=function(e){
+  e.preventDefault();var f=e.target;
+  var msg="NOUVELLE COMMANDE – MOPEPE STORE\nProduit : "+p.name+"\nQuantité : "+f.q.value+"\nNom : "+f.n.value+"\nNuméro : "+f.t.value+(f.m.value?"\nMessage : "+f.m.value:"");
+  var url="https://wa.me/"+NUM+"?text="+encodeURIComponent(msg);
+  $("of").innerHTML='<h3>Commande prête ✔</h3><p class="sub">Appuyez sur le bouton ci-dessous, puis sur « Envoyer » dans WhatsApp pour valider votre commande.</p><div class="row"><a class="wa" href="'+url+'" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button type="button" class="ghost" id="oc2">Fermer</button></div>';
+  $("oc2").onclick=closeModal;
+ };
+}
+function closeModal(){$("modal").innerHTML=""}
+
+/* Sauvegarde : le catalogue est écrit dans la page elle-même */
+async function save(msg){
+ if(!art){toast("Enregistrement indisponible");return false}
+ busy=true;data.products=P;
+ var c=document.documentElement.cloneNode(true);
+ ["grid","admin","modal","toast"].forEach(function(i){var e=c.querySelector("#"+i);if(e){e.innerHTML="";e.className=e.id==="grid"?"grid":""}});
+ Array.prototype.forEach.call(c.querySelectorAll("script:not([data-own])"),function(s){s.remove()});
+ c.querySelector("#data").textContent=JSON.stringify(data).replace(/</g,"\\u003c");
+ try{await art.publish("<!DOCTYPE html>\n"+c.outerHTML);toast(msg||"Enregistré ✔");return true}
+ catch(e){busy=false;if(e&&e.code==="conflict")return false;toast(e&&(e.code==="not_writer"||e.code==="not_granted")?"Lecture seule : vous n’êtes pas responsable":"Échec de l’enregistrement, réessayez");return false}
+}
+function shrink(file){return new Promise(function(ok,ko){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);b?ok(b):ko()},"image/jpeg",.82)};im.onerror=ko;im.src=u})}
+
+/* Espace responsable */
+function panel(){
+ var p=editId?P.filter(function(x){return x.id===editId})[0]:null;p=p||{name:"",cat:"telephones",desc:"",price:""};
+ var opts=Object.keys(CATS).map(function(k){return'<option value="'+k+'"'+(p.cat===k?" selected":"")+'>'+CATS[k]+'</option>'}).join("");
+ $("admin").innerHTML='<form class="panel" id="pf"><h3>Espace responsable : '+(editId?"modifier le produit":"publier un produit")+'</h3><p class="sub">Seuls les responsables voient ce bloc. Les visiteurs voient seulement les produits.</p><div class="fg"><label>Nom<input name="n" required value="'+esc(p.name)+'"></label><label>Catégorie<select name="c">'+opts+'</select></label><label>Prix (ex. 120 $)<input name="p" value="'+esc(p.price)+'"></label><label>Photo<input name="f" type="file" accept="image/*"></label></div><label style="margin-top:12px">Description<textarea name="d" rows="2">'+esc(p.desc)+'</textarea></label><div class="row"><button class="go">'+(editId?"Enregistrer les changements":"Publier le produit")+'</button>'+(editId?'<button type="button" class="ghost" id="pc">Annuler</button>':"")+'</div></form>';
+ if(editId)$("pc").onclick=function(){editId=null;panel()};
+ $("pf").onsubmit=async function(e){
+  e.preventDefault();if(busy)return;var f=e.target,item=editId?P.filter(function(x){return x.id===editId})[0]:{id:"p"+Date.now(),icon:"🛍️",img:"",sold:false};
+  item.name=f.n.value.trim();item.cat=f.c.value;item.price=f.p.value.trim();item.desc=f.d.value.trim();
+  if(f.f.files[0]){
+   if(!assets){toast("Envoi de photo indisponible");return}
+   try{toast("Envoi de la photo…");var r=await assets.upload(await shrink(f.f.files[0]));item.img=r.url}catch(x){toast("Photo non envoyée, réessayez");return}
+  }
+  if(!editId)P.unshift(item);
+  save(editId?"Produit modifié ✔":"Produit publié ✔");
+ };
+}
+$("grid").addEventListener("click",function(e){
+ var b=e.target.closest("button[data-a]");if(!b||busy)return;
+ var p=P.filter(function(x){return x.id===b.dataset.id})[0];if(!p)return;
+ var a=b.dataset.a;
+ if(a==="order")openOrder(p);
+ else if(a==="edit"){editId=p.id;panel();$("admin").scrollIntoView({behavior:"smooth"})}
+ else if(a==="sold"){p.sold=!p.sold;render();save(p.sold?"Marqué comme vendu ✔":"Remis en vente ✔")}
+ else if(a==="del"){
+  if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Confirmer ?";setTimeout(function(){b.dataset.armed="";b.textContent="Supprimer"},3000);return}
+  P=P.filter(function(x){return x.id!==p.id});render();save("Produit supprimé")
+ }
+});
+
+render();
+(async function(){
+ if(!window.claude||!claude.use)return;
+ try{
+  var u=await claude.use("user");art=await claude.use("artifact");assets=await claude.use("assets");
+  admin=!!(art&&assets&&u&&(await u.canEdit())===true);
+  if(admin){panel();render()}
+ }catch(e){}
+})();
+})();
+</script>
+</body>
+</html>
